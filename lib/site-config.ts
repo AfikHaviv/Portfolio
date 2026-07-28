@@ -1,17 +1,18 @@
 // Single source of truth for site-wide identity, copy, and links.
-// TODO: fill in the marked placeholders with real content.
+
 export const siteConfig = {
   name: "Afik Haviv",
-  title: "Software Engineer", // TODO: replace with your real title
-  tagline: "I build clean, fast, and accessible web experiences.", // TODO
-  email: "afikhaviv12@gmail.com",
-  location: "City, Country", // TODO
+  title: "Software Engineer",
+  tagline:
+    "Software Engineer specializing in backend development and applied machine learning.",
+  email: "afikhaviv1@gmail.com",
+  location: "Israel",
   social: {
-    github: "https://github.com/your-username", // TODO
-    linkedin: "https://linkedin.com/in/your-username", // TODO
+    github: "https://github.com/AfikHaviv",
+    linkedin: "https://linkedin.com/in/afikhaviv",
   },
   resumeUrl: "/resume.pdf",
-  baseUrl: "https://your-domain.vercel.app", // TODO: update once deployed
+  baseUrl: "https://afik-haviv-portfolio.vercel.app/",
 } as const;
 
 export interface NavLink {

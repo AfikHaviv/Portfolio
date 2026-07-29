@@ -6,6 +6,8 @@ export const siteConfig = {
   tagline:
     "Software Engineer specializing in backend development and applied machine learning.",
   email: "afikhaviv1@gmail.com",
+  // Dedicated inbox for contact-form submissions, kept separate from `email` above.
+  contactEmail: "afikhaviv2@gmail.com",
   location: "Israel",
   social: {
     github: "https://github.com/AfikHaviv",

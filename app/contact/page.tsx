@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Section } from "@/components/ui/Section";
-import { siteConfig } from "@/lib/site-config";
+import { ContactLinks } from "@/components/contact/ContactLinks";
+import { ContactForm } from "@/components/contact/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -12,14 +13,12 @@ export default function ContactPage() {
     <Section
       eyebrow="Contact"
       title="Get in Touch"
-      description="A contact form is coming soon — for now, reach out directly."
+      description="Reach out directly, or send a message below."
     >
-      <a
-        href={`mailto:${siteConfig.email}`}
-        className="font-medium text-blue-600 hover:underline dark:text-blue-400"
-      >
-        {siteConfig.email}
-      </a>
+      <ContactLinks />
+      <div className="mt-12">
+        <ContactForm />
+      </div>
     </Section>
   );
 }

@@ -17,11 +17,11 @@ export function NavBar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/80 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/80">
+    <header className="border-divider bg-background/90 sticky top-0 z-40 border-b backdrop-blur">
       <nav className="mx-auto flex w-full max-w-3xl items-center justify-between px-6 py-4">
         <Link
           href="/"
-          className="font-semibold tracking-tight text-zinc-900 dark:text-zinc-50"
+          className="font-heading text-foreground tracking-wide uppercase"
           onClick={() => setOpen(false)}
         >
           {siteConfig.name}
@@ -36,10 +36,10 @@ export function NavBar() {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "rounded-full px-3 py-2 text-sm font-medium transition-colors",
+                    "px-3 py-2 text-sm font-medium transition-colors",
                     active
-                      ? "text-blue-600 dark:text-blue-400"
-                      : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50",
+                      ? "text-accent-strong"
+                      : "text-foreground/70 hover:text-accent-strong",
                   )}
                 >
                   {link.label}
@@ -55,7 +55,7 @@ export function NavBar() {
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((value) => !value)}
-          className="inline-flex items-center justify-center rounded-full p-2 text-zinc-600 hover:bg-zinc-100 sm:hidden dark:text-zinc-400 dark:hover:bg-zinc-800"
+          className="text-foreground/70 hover:bg-accent/10 inline-flex items-center justify-center p-2 sm:hidden"
         >
           {open ? (
             <CloseIcon className="h-5 w-5" />
@@ -68,7 +68,7 @@ export function NavBar() {
       {open && (
         <ul
           id="mobile-nav"
-          className="flex flex-col gap-1 border-t border-zinc-200 px-6 py-4 sm:hidden dark:border-zinc-800"
+          className="border-divider flex flex-col gap-1 border-t px-6 py-4 sm:hidden"
         >
           {navLinks.map((link) => {
             const active = isLinkActive(pathname, link.href);
@@ -79,10 +79,10 @@ export function NavBar() {
                   aria-current={active ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "block rounded-lg px-3 py-2 text-base font-medium transition-colors",
+                    "block px-3 py-2 text-base font-medium transition-colors",
                     active
-                      ? "text-blue-600 dark:text-blue-400"
-                      : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50",
+                      ? "text-accent-strong"
+                      : "text-foreground/70 hover:bg-accent/10 hover:text-accent-strong",
                   )}
                 >
                   {link.label}

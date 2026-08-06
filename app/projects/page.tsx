@@ -13,7 +13,7 @@ export default function ProjectsPage() {
       title="Projects"
       description="A grid of my work, with stack tags and live/repo links, is coming soon."
     >
-      <p className="text-zinc-600 dark:text-zinc-400">
+      <p className="text-foreground/80">
         Project cards are on their way — check back soon.
       </p>
     </Section>

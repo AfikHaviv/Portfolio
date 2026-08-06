@@ -9,13 +9,11 @@ import { cn } from "@/lib/cn";
 type Variant = "primary" | "secondary";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400";
+  "inline-flex items-center justify-center gap-2 border px-5 py-2.5 font-heading text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-400 dark:text-zinc-950 dark:hover:bg-blue-300",
-  secondary:
-    "border border-zinc-300 text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-50 dark:hover:bg-zinc-800",
+  primary: "border-accent bg-accent text-background hover:bg-accent-hover",
+  secondary: "border-divider text-foreground hover:bg-accent/10",
 };
 
 type CommonProps = {

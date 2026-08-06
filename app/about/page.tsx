@@ -13,7 +13,7 @@ export default function AboutPage() {
       title="About Me"
       description="Full bio and a complete skills & tools inventory are on their way."
     >
-      <p className="text-zinc-600 dark:text-zinc-400">
+      <p className="text-foreground/80">
         This page will hold a full bio and my complete skills &amp; tools
         inventory, grouped by category. Content is coming soon.
       </p>

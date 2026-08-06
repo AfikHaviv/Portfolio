@@ -7,8 +7,8 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-zinc-200 dark:border-zinc-800">
-      <div className="mx-auto flex w-full max-w-3xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-zinc-600 sm:flex-row dark:text-zinc-400">
+    <footer className="border-divider border-t">
+      <div className="text-foreground/70 mx-auto flex w-full max-w-3xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm sm:flex-row">
         <p>
           &copy; {year} {siteConfig.name}. All rights reserved.
         </p>
@@ -16,7 +16,7 @@ export function Footer() {
           <a
             href={`mailto:${siteConfig.email}`}
             aria-label="Email"
-            className="transition-colors hover:text-zinc-900 dark:hover:text-zinc-50"
+            className="hover:text-accent-strong transition-colors"
           >
             <MailIcon className="h-5 w-5" />
           </a>
@@ -25,7 +25,7 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="transition-colors hover:text-zinc-900 dark:hover:text-zinc-50"
+            className="hover:text-accent-strong transition-colors"
           >
             <GithubIcon className="h-5 w-5" />
           </a>
@@ -34,7 +34,7 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="transition-colors hover:text-zinc-900 dark:hover:text-zinc-50"
+            className="hover:text-accent-strong transition-colors"
           >
             <LinkedinIcon className="h-5 w-5" />
           </a>

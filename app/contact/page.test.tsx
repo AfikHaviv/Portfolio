@@ -87,10 +87,9 @@ describe("ContactPage", () => {
 
     it("shows an error message when the request fails, without locking the form", async () => {
       vi.spyOn(global, "fetch").mockResolvedValue(
-        new Response(
-          JSON.stringify({ ok: false, error: "Failed to send." }),
-          { status: 502 },
-        ),
+        new Response(JSON.stringify({ ok: false, error: "Failed to send." }), {
+          status: 502,
+        }),
       );
 
       render(<ContactPage />);
@@ -98,9 +97,7 @@ describe("ContactPage", () => {
       fireEvent.click(screen.getByRole("button", { name: /send/i }));
 
       await waitFor(() =>
-        expect(screen.getByRole("status")).toHaveTextContent(
-          /failed to send/i,
-        ),
+        expect(screen.getByRole("status")).toHaveTextContent(/failed to send/i),
       );
       expect(screen.getByLabelText("Subject")).not.toBeDisabled();
     });

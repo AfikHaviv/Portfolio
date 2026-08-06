@@ -28,17 +28,17 @@ export function Section({
       {(eyebrow || title || description) && (
         <div className="mb-10 space-y-3">
           {eyebrow && (
-            <p className="font-mono text-sm font-medium tracking-wide text-blue-600 uppercase dark:text-blue-400">
+            <p className="text-accent-strong text-sm font-semibold tracking-wide uppercase">
               {eyebrow}
             </p>
           )}
           {title && (
-            <h1 className="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50">
+            <h1 className="font-heading text-foreground text-3xl font-semibold tracking-tight uppercase sm:text-4xl">
               {title}
             </h1>
           )}
           {description && (
-            <p className="max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
+            <p className="text-foreground/80 max-w-2xl text-lg">
               {description}
             </p>
           )}

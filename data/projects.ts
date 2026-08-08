@@ -16,7 +16,6 @@ export interface Project {
   facts: ProjectFact[];
 }
 
-// Mechanical fields only (id/year/name/blurb/tags/stack/repo), sourced from DESIGN.md §6.
 // `summary` placeholders equal `blurb` for now; `notes`/`facts` are filled in per-project by
 // SDLC/Projects/tasks/todo.md Tasks 2-5, sourced from each repo's README.
 export const projects: Project[] = [
@@ -30,9 +29,18 @@ export const projects: Project[] = [
     stack: ["Fastify", "Next.js", "Python"],
     repo: "https://github.com/AfikHaviv/Stock_Intelligence",
     summary:
-      "Full-stack stock analysis platform: Fastify API + Next.js frontend + Python indicators microservice",
-    notes: [],
-    facts: [],
+      "Full-stack stock analysis platform: a Fastify API backed by PostgreSQL caches price history from Twelve Data, while a Next.js frontend renders interactive charts, analyst consensus, and OpenAI-scored news sentiment. A separate Python FastAPI microservice computes technical indicators over the same database, and an SSE-streamed AI chatbot answers questions grounded on live price and news data.",
+    notes: [
+      "AI chatbot streams answers over SSE, grounded on live price, analyst-consensus, and news-sentiment data — 20-message context window per request, 100-message session cap.",
+      "Cache-on-demand: the first lookup for a ticker pulls up to 5,000 daily bars per batch from Twelve Data into PostgreSQL; every repeat lookup is served straight from the cache.",
+      "Technical indicators (SMA 20/50/200, EMA 12/26, RSI, MACD) are computed by a separate Python FastAPI microservice reading the same PostgreSQL instance, proxied through the Node API.",
+    ],
+    facts: [
+      { k: "AI sentiment model", v: "OpenAI gpt-4o-mini" },
+      { k: "Indicators service", v: "Python FastAPI + pandas-ta" },
+      { k: "Chat context", v: "20-msg window, 100-msg session cap" },
+      { k: "API surface", v: "11 REST/SSE endpoints" },
+    ],
   },
   {
     id: "aws-order-management",
@@ -44,9 +52,18 @@ export const projects: Project[] = [
     stack: ["AWS Lambda", "API Gateway", "DynamoDB", "Python"],
     repo: "https://github.com/AfikHaviv/AWS_Order_Managment",
     summary:
-      "Serverless order management: 10 Python Lambdas, API Gateway, DynamoDB, event-driven deletion pipeline",
-    notes: [],
-    facts: [],
+      "Serverless order management system on AWS: 10 Python Lambda functions behind API Gateway handle order CRUD, email notification subscriptions, and reporting. Deleting an order triggers an SNS fan-out that emails subscribers and, via a decoupled SQS queue, backs the order up to S3 with automatic retries and a dead-letter queue. A single-file React SPA (no build step) provides the frontend, hosted on AWS Amplify.",
+    notes: [
+      "10 Python 3.12 Lambda functions handle CRUD, notifications, backups, and reporting behind a single API Gateway REST API.",
+      "Order deletion fans out through SNS: email subscribers are notified while a decoupled SQS queue feeds a backup Lambda that archives the order to S3 (3 retries, then a dead-letter queue).",
+      "On-demand reporting: PDF summaries of deleted orders and full CSV exports are generated server-side and served via pre-signed S3 URLs.",
+    ],
+    facts: [
+      { k: "Lambda functions", v: "10, Python 3.12" },
+      { k: "Storage", v: "DynamoDB (GSI-indexed) + S3" },
+      { k: "Deletion pipeline", v: "SNS → SQS → backup Lambda, 3 retries + DLQ" },
+      { k: "Frontend", v: "Single-file React SPA, no build step" },
+    ],
   },
   {
     id: "respinet",
@@ -56,9 +73,19 @@ export const projects: Project[] = [
     tags: ["Python", "Deep Learning"],
     stack: ["Python", "Dilated CNN"],
     repo: "https://github.com/AfikHaviv/RespiNet",
-    summary: "Dilated CNN classifying lung-sound breath cycles, 95% val. accuracy",
-    notes: [],
-    facts: [],
+    summary:
+      "Dilated CNN pipeline classifying respiratory breath cycles as healthy or pathological from lung-sound recordings. An ambiguity-filtering step and a weighted sampler correct for the ICBHI dataset's severe class imbalance (90% sick vs. 10% healthy), and the dilated convolutions widen the receptive field enough to catch multi-second wheezes without extra compute.",
+    notes: [
+      "Dilated convolutions widen the model's receptive field to catch wheezes lasting over a second, without the compute cost of a deeper standard CNN.",
+      "An ambiguity-filtering preprocessing step discards 'clean' breath cycles mislabeled as sick, and a WeightedRandomSampler corrects the ICBHI dataset's 90%-sick/10%-healthy imbalance.",
+      "Trained on the ICBHI 2017 database — 920 recordings across 126 patients, segmented into roughly 6,900 individual breath cycles as Mel-spectrograms.",
+    ],
+    facts: [
+      { k: "Held-out sensitivity", v: "98%" },
+      { k: "Held-out F1-score", v: "0.97" },
+      { k: "Best val. accuracy", v: "95.55% (epoch 9)" },
+      { k: "Dataset", v: "ICBHI 2017 — 920 recordings, 126 patients" },
+    ],
   },
   {
     id: "dermasense",
@@ -70,21 +97,40 @@ export const projects: Project[] = [
     stack: ["Python", "Synthetic Data Pipeline"],
     repo: "https://github.com/AfikHaviv/DermaSense",
     summary:
-      "Skin-lesion classifier + synthetic pipeline mitigating racial bias in dermatology datasets",
-    notes: [],
-    facts: [],
+      "Skin-lesion classifier tackling racial bias in dermatology AI: ISIC's training data skews heavily toward light skin tones, so a synthetic-data pipeline (U²-Net segmentation, Stable Diffusion XL texture generation, Poisson blending) generates medically accurate dark-skin (Fitzpatrick V/VI) lesion images to fill the gap. A ResNet50 trained on the mixed dataset is evaluated head-to-head against an ISIC-only baseline on a held-out dark-skin test set.",
+    notes: [
+      "Synthetic dark-skin lesion images are built by segmenting real lesions (U²-Net), generating Fitzpatrick V/VI textures with Stable Diffusion XL, then fusing the two via Poisson blending and histogram matching.",
+      "Two identical ResNet50 models are compared head-to-head: one trained only on ISIC 2016 (light-skin), one trained on ISIC plus the synthetic dark-skin data, with class weighting to prevent the loss function collapsing onto the majority class.",
+      "Evaluated on a held-out dark-skin test set, the diverse model beats the light-skin-only baseline by +11 points recall and +12 points F1-score.",
+    ],
+    facts: [
+      { k: "Recall (dark skin)", v: "~79% → ~90% (+11%)" },
+      { k: "F1-score (dark skin)", v: "~77% → ~89% (+12%)" },
+      { k: "Synthetic pipeline", v: "U²-Net segmentation + SDXL + Poisson blending" },
+      { k: "Model", v: "ResNet50, baseline vs. diverse-trained" },
+    ],
   },
   {
     id: "steam-game-rag-search",
-    year: 2026,
+    year: 2025,
     name: "Steam Game RAG Search",
     blurb: "Retrieval pipeline over Steam games via OpenAI embeddings + ChromaDB",
     tags: ["RAG", "OpenAI", "ChromaDB"],
     stack: ["Python", "OpenAI Embeddings", "ChromaDB"],
     repo: "https://github.com/AfikHaviv/Steam_Game_RAG_Search",
-    summary: "Retrieval pipeline over Steam games via OpenAI embeddings + ChromaDB",
-    notes: [],
-    facts: [],
+    summary:
+      "Retrieval-only RAG pipeline for semantic game search: 150 games from Kaggle's Steam Games dataset are embedded with OpenAI's text-embedding-3-small (one chunk per game — name, genres, tags, and description concatenated) and indexed in a local ChromaDB store using cosine similarity. A FastAPI backend serves natural-language queries against the index; a vanilla HTML/CSS/JS frontend returns the top 5 matches with similarity scores.",
+    notes: [
+      "Deliberately implements only the retrieval half of RAG (no LLM generation step) — each game is embedded as a single chunk (name + genres + tags + description) rather than split by length, since splitting a game's description would sever its context.",
+      "ChromaDB runs as a local persistent client with no Docker/server setup, configured for cosine similarity (`hnsw:space: cosine`) over OpenAI's `text-embedding-3-small` embeddings.",
+      "Returns the top 5 semantic matches with similarity scores for free-text queries like 'atmospheric survival game with zombies' — no keyword matching involved.",
+    ],
+    facts: [
+      { k: "Embedding model", v: "OpenAI text-embedding-3-small" },
+      { k: "Indexed games", v: "150 (top-relevance subset of Kaggle Steam dataset)" },
+      { k: "Similarity metric", v: "Cosine (ChromaDB hnsw:space)" },
+      { k: "Results returned", v: "Top 5 matches per query" },
+    ],
   },
   {
     id: "asyncserverside",
@@ -95,10 +141,22 @@ export const projects: Project[] = [
     tags: ["Express", "MongoDB", "Microservices"],
     stack: ["Express", "MongoDB", "pino", "Jest"],
     repo: "https://github.com/AfikHaviv/AsyncServerSide",
+    // No README exists in this repo (confirmed via the GitHub contents API — root and all 4
+    // service subdirectories); notes/facts below are sourced from package.json and the service
+    // source files (costs-service/routes/costs.routes.js, costs_server.js) instead.
     summary:
-      "Four independent Express microservices (users/costs/logs/admin), Mongo, pino logging, Jest",
-    notes: [],
-    facts: [],
+      "Four independently deployable Express 5 microservices (users, costs, logs, admin), each with its own MongoDB Atlas connection via Mongoose and structured pino logging (method, URL, status, response time) piped through pino-http. The costs service validates a user's existence by calling the users service synchronously over HTTP before recording a cost, degrading gracefully if that call times out or fails.",
+    notes: [
+      "Each service (admin/costs/logs/users) is a fully independent Express 5 app with its own port, MongoDB Atlas connection, and package.json — no shared runtime or monorepo tooling.",
+      "Cross-service calls are synchronous HTTP, not a message bus: costs-service calls users-service's `/api/users/:id` via axios (5s timeout) to validate a user exists before recording a cost, treating a timeout or non-2xx as 'user not found.'",
+      "Every request is logged through pino-http with structured fields (service, method, URL, status code, response time in ms), piped to MongoDB via pino-mongodb rather than stdout alone.",
+    ],
+    facts: [
+      { k: "Services", v: "4 independent Express 5 apps (admin/costs/logs/users)" },
+      { k: "Database", v: "MongoDB Atlas via Mongoose, one connection per service" },
+      { k: "Logging", v: "pino + pino-http + pino-mongodb, structured per-request" },
+      { k: "Testing", v: "Jest + Supertest" },
+    ],
   },
   {
     id: "algorithms-visualizer",
@@ -116,11 +174,11 @@ export const projects: Project[] = [
     id: "connect-four",
     year: 2025,
     name: "Connect Four",
-    blurb: "Two-player online Connect Four, framework-free Node server, MySQL board state",
+    blurb: "Multiplayer online Connect Four, framework-free Node server, MySQL board state",
     tags: ["Node.js", "MySQL"],
     stack: ["Node.js", "MySQL"],
     repo: "https://github.com/AfikHaviv/Connect-Four",
-    summary: "Two-player online Connect Four, framework-free Node server, MySQL board state",
+    summary: "Multiplayer online Connect Four, framework-free Node server, MySQL board state",
     notes: [],
     facts: [],
   },

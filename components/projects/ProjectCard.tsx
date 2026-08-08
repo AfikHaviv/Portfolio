@@ -1,0 +1,45 @@
+import type { KeyboardEvent } from "react";
+import { Tag } from "@/components/ui/Tag";
+import type { Project } from "@/data/projects";
+
+interface ProjectCardProps {
+  project: Project;
+  num: string;
+  onSelect: (id: string) => void;
+}
+
+export function ProjectCard({ project, num, onSelect }: ProjectCardProps) {
+  function handleKeyDown(e: KeyboardEvent<HTMLDivElement>) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onSelect(project.id);
+    }
+  }
+
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={() => onSelect(project.id)}
+      onKeyDown={handleKeyDown}
+      className="blueprint focus-visible:outline-accent cursor-pointer p-5 outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
+    >
+      <i className="corner tl" />
+      <i className="corner tr" />
+      <i className="corner bl" />
+      <i className="corner br" />
+      <p className="text-accent-strong font-heading text-sm font-semibold tracking-wide">
+        {num}
+      </p>
+      <h3 className="font-heading text-foreground mt-2 text-lg font-semibold tracking-tight uppercase">
+        {project.name}
+      </h3>
+      <p className="text-foreground/80 mt-2 text-sm">{project.blurb}</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {project.tags.map((tag) => (
+          <Tag key={tag}>{tag}</Tag>
+        ))}
+      </div>
+    </div>
+  );
+}

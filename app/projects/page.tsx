@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import { Section } from "@/components/ui/Section";
+import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -11,11 +13,9 @@ export default function ProjectsPage() {
     <Section
       eyebrow="Projects"
       title="Projects"
-      description="A grid of my work, with stack tags and live/repo links, is coming soon."
+      description="A grid of my work, with stack tags and links to the source."
     >
-      <p className="text-foreground/80">
-        Project cards are on their way — check back soon.
-      </p>
+      <ProjectGrid projects={projects} />
     </Section>
   );
 }

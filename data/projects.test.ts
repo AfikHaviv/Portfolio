@@ -23,10 +23,30 @@ describe("projects data", () => {
     }
   });
 
-  it("leaves notes and facts empty, pending per-project content research", () => {
-    for (const project of projects) {
-      expect(project.notes).toEqual([]);
-      expect(project.facts).toEqual([]);
+  const RESEARCHED_SO_FAR = [
+    "stock-intelligence",
+    "aws-order-management",
+    "respinet",
+    "dermasense",
+    "steam-game-rag-search",
+    "asyncserverside",
+  ];
+  const STILL_PENDING = ["algorithms-visualizer", "connect-four"];
+
+  it("has researched summary/notes/facts for projects covered so far", () => {
+    for (const id of RESEARCHED_SO_FAR) {
+      const project = projects.find((p) => p.id === id);
+      expect(project?.notes.length).toBeGreaterThan(0);
+      expect(project?.facts.length).toBeGreaterThan(0);
+      expect(project?.summary).not.toBe(project?.blurb);
+    }
+  });
+
+  it("leaves notes and facts empty for projects not yet reached", () => {
+    for (const id of STILL_PENDING) {
+      const project = projects.find((p) => p.id === id);
+      expect(project?.notes).toEqual([]);
+      expect(project?.facts).toEqual([]);
     }
   });
 

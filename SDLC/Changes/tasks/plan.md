@@ -83,6 +83,17 @@ spec's "Ask first" boundary; it's listed last and stays blocked until they provi
   Task 6.
 - Reverted the grid from 4 columns back to 3 per row (matches DESIGN.md's original spec), with
   bigger card padding and larger title/blurb/number text to match.
+- Reworked how the panel opens at the wide (3-column) breakpoint: instead of always appending
+  full-width below the whole grid, the grid now splits around the selected card — projects before
+  it keep their own grid above, the selected card goes compact and sits beside its panel (same row,
+  1/3 + 2/3 split), and projects after it form their own grid below. Below the 3-column breakpoint,
+  it falls back to the original full-width-below-the-grid behavior (confirmed no room for a
+  side-by-side split there). New `useState`/`useEffect` + `window.matchMedia` in `ProjectGrid` to
+  detect the breakpoint in JS (needed because the two layouts require genuinely different DOM
+  structure, not just different CSS) — added a matching `matchMedia` stub to `vitest.setup.ts`
+  (jsdom doesn't implement it, same gap as `scrollIntoView` earlier), defaulting to "narrow" so
+  the whole existing test suite kept passing unchanged, with the new split behavior covered by a
+  separate test block that overrides the stub.
 
 ## Risks and Mitigations
 

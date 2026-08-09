@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import ProjectsPage from "./page";
 import { projects } from "@/data/projects";
 
@@ -203,6 +203,84 @@ describe("ProjectsPage", () => {
       const panel = screen.getByRole("region", { name: `${first.name} details` });
       const stackTag = within(panel).getByText(first.stack[0]);
       expect(stackTag).toHaveClass("bg-accent/10");
+    });
+  });
+
+  describe("wide-layout split (card moves next to the panel)", () => {
+    const original = window.matchMedia;
+
+    beforeEach(() => {
+      window.matchMedia = ((query: string) =>
+        ({
+          matches: true,
+          media: query,
+          onchange: null,
+          addListener: () => {},
+          removeListener: () => {},
+          addEventListener: () => {},
+          removeEventListener: () => {},
+          dispatchEvent: () => false,
+        }) as MediaQueryList) as typeof window.matchMedia;
+    });
+
+    afterEach(() => {
+      window.matchMedia = original;
+    });
+
+    it("puts later projects after the panel in DOM order, not before it", () => {
+      render(<ProjectsPage />);
+      const third = projects[2];
+      const fourth = projects[3];
+
+      fireEvent.click(getCard(third.name));
+
+      const panel = screen.getByRole("region", { name: `${third.name} details` });
+      const fourthCard = getCard(fourth.name);
+      expect(
+        panel.compareDocumentPosition(fourthCard) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    });
+
+    it("renders the selected card compact, without its blurb or tags", () => {
+      render(<ProjectsPage />);
+      const first = projects[0];
+
+      fireEvent.click(getCard(first.name));
+
+      const card = getCard(first.name);
+      expect(within(card).queryByText(first.blurb)).not.toBeInTheDocument();
+      for (const tag of first.tags) {
+        expect(within(card).queryByText(tag)).not.toBeInTheDocument();
+      }
+    });
+
+    it("keeps other cards full-sized, with their blurb intact", () => {
+      render(<ProjectsPage />);
+      const [first, second] = projects;
+
+      fireEvent.click(getCard(first.name));
+
+      const secondCard = getCard(second.name);
+      expect(within(secondCard).getByText(second.blurb)).toBeInTheDocument();
+    });
+
+    it("keeps correct sheet numbering across the split", () => {
+      render(<ProjectsPage />);
+      const third = projects[2];
+
+      fireEvent.click(getCard(third.name));
+
+      expect(
+        within(getCard(projects[0].name)).getByText("01"),
+      ).toBeInTheDocument();
+      expect(
+        within(getCard(projects[1].name)).getByText("02"),
+      ).toBeInTheDocument();
+      expect(within(getCard(third.name)).getByText("03")).toBeInTheDocument();
+      expect(
+        within(getCard(projects[3].name)).getByText("04"),
+      ).toBeInTheDocument();
     });
   });
 

@@ -23,31 +23,19 @@ describe("projects data", () => {
     }
   });
 
-  const RESEARCHED_SO_FAR = [
-    "stock-intelligence",
-    "aws-order-management",
-    "respinet",
-    "dermasense",
-    "steam-game-rag-search",
-    "asyncserverside",
-  ];
-  const STILL_PENDING = ["algorithms-visualizer", "connect-four"];
-
-  it("has researched summary/notes/facts for projects covered so far", () => {
-    for (const id of RESEARCHED_SO_FAR) {
-      const project = projects.find((p) => p.id === id);
-      expect(project?.notes.length).toBeGreaterThan(0);
-      expect(project?.facts.length).toBeGreaterThan(0);
-      expect(project?.summary).not.toBe(project?.blurb);
+  it("has researched summary/notes/facts for every project", () => {
+    for (const project of projects) {
+      expect(project.notes.length).toBeGreaterThan(0);
+      expect(project.facts.length).toBeGreaterThan(0);
+      expect(project.summary).not.toBe(project.blurb);
     }
   });
 
-  it("leaves notes and facts empty for projects not yet reached", () => {
-    for (const id of STILL_PENDING) {
-      const project = projects.find((p) => p.id === id);
-      expect(project?.notes).toEqual([]);
-      expect(project?.facts).toEqual([]);
-    }
+  it("has re-sourced AsyncServerSide from its README, not the earlier code-derived placeholder", () => {
+    const asyncServerSide = projects.find((p) => p.id === "asyncserverside");
+    expect(
+      asyncServerSide?.facts.some((f) => `${f.k} ${f.v}`.includes("Render")),
+    ).toBe(true);
   });
 
   it("has the corrected AWS Order Management repo link", () => {

@@ -141,21 +141,18 @@ export const projects: Project[] = [
     tags: ["Express", "MongoDB", "Microservices"],
     stack: ["Express", "MongoDB", "pino", "Jest"],
     repo: "https://github.com/AfikHaviv/AsyncServerSide",
-    // No README exists in this repo (confirmed via the GitHub contents API — root and all 4
-    // service subdirectories); notes/facts below are sourced from package.json and the service
-    // source files (costs-service/routes/costs.routes.js, costs_server.js) instead.
     summary:
-      "Four independently deployable Express 5 microservices (users, costs, logs, admin), each with its own MongoDB Atlas connection via Mongoose and structured pino logging (method, URL, status, response time) piped through pino-http. The costs service validates a user's existence by calling the users service synchronously over HTTP before recording a cost, degrading gracefully if that call times out or fails.",
+      "Distributed cost-tracking system: four independent Express 5 microservices (users, costs, admin, logs) share a single MongoDB Atlas cluster, each deployed separately on Render. The costs service validates a user's existence via a synchronous HTTP call to the users service before recording an expense, and every service writes structured request logs to a shared MongoDB collection that the logs service exposes through its own API.",
     notes: [
-      "Each service (admin/costs/logs/users) is a fully independent Express 5 app with its own port, MongoDB Atlas connection, and package.json — no shared runtime or monorepo tooling.",
-      "Cross-service calls are synchronous HTTP, not a message bus: costs-service calls users-service's `/api/users/:id` via axios (5s timeout) to validate a user exists before recording a cost, treating a timeout or non-2xx as 'user not found.'",
-      "Every request is logged through pino-http with structured fields (service, method, URL, status code, response time in ms), piped to MongoDB via pino-mongodb rather than stdout alone.",
+      "Costs Service validates a user exists via a synchronous `GET /api/users/:id` call to the Users Service before persisting a new cost — cross-service business rules enforced over HTTP, not a shared database table.",
+      "Monthly cost reports are cached in a `reports` collection for past months (unique index on userid/year/month); the current month is always recomputed on demand since new costs can still be added.",
+      "Every service shares the same `logger.js`, writing structured pino-http logs (method, URL, status, response time) to a shared MongoDB `logs` collection — swapped to stdout under `NODE_ENV=test` so unit tests don't need a live database.",
     ],
     facts: [
-      { k: "Services", v: "4 independent Express 5 apps (admin/costs/logs/users)" },
-      { k: "Database", v: "MongoDB Atlas via Mongoose, one connection per service" },
-      { k: "Logging", v: "pino + pino-http + pino-mongodb, structured per-request" },
-      { k: "Testing", v: "Jest + Supertest" },
+      { k: "Services", v: "4 independent Express 5 apps, deployed separately on Render" },
+      { k: "Testing", v: "Jest + Supertest — Mongoose & Axios mocked, no live DB" },
+      { k: "Error codes", v: "9 standardized codes (e.g. USER_NOT_FOUND, PAST_DATE_NOT_ALLOWED)" },
+      { k: "Team", v: "3 contributors" },
     ],
   },
   {
@@ -166,9 +163,18 @@ export const projects: Project[] = [
     tags: ["Python", "tkinter"],
     stack: ["Python", "tkinter"],
     repo: "https://github.com/AfikHaviv/Algorithms_Visualization",
-    summary: "tkinter maze tool animating 5 pathfinding algorithms",
-    notes: [],
-    facts: [],
+    summary:
+      "Interactive Python/tkinter maze visualizer for pathfinding algorithms: draw walls and set start/end points by hand or generate a random maze via recursive backtracking, then watch BFS, DFS, A*, Bidirectional BFS, or Jump Point Search solve it step by step at an adjustable speed. A stats panel tracks cells visited, path length, solve time, and best time per maze.",
+    notes: [
+      "Five algorithms are selectable side-by-side: BFS, DFS, A* (heuristic-guided), Bidirectional BFS (searches from both ends), and Jump Point Search (an A* variant optimized for uniform grids).",
+      "Mazes are either drawn by hand (click-drag walls, right-click to place start/end) or generated automatically with the Recursive Backtracker algorithm.",
+      "A stats panel reports cells visited, final path length, solve time, and the best recorded time for the current maze, alongside a per-algorithm info button with a short description.",
+    ],
+    facts: [
+      { k: "Algorithms", v: "BFS, DFS, A*, Bidirectional BFS, Jump Point Search" },
+      { k: "Maze generation", v: "Recursive Backtracker" },
+      { k: "UI", v: "Python + tkinter/ttkbootstrap, canvas-based" },
+    ],
   },
   {
     id: "connect-four",
@@ -178,8 +184,17 @@ export const projects: Project[] = [
     tags: ["Node.js", "MySQL"],
     stack: ["Node.js", "MySQL"],
     repo: "https://github.com/AfikHaviv/Connect-Four",
-    summary: "Multiplayer online Connect Four, framework-free Node server, MySQL board state",
-    notes: [],
-    facts: [],
+    summary:
+      "Two-player online Connect Four with a framework-free Node.js backend (built on the built-in http module) and a MySQL-backed game board. The client polls a `/api/checkWin` endpoint to sync board state and detect the winner, drawing the board on an HTML canvas; a third player joining opens a fresh board rather than queueing.",
+    notes: [
+      "No web framework — `server.js` uses Node's built-in `http` module directly, routing `/api/*` requests to `api.js` for game logic and MySQL queries.",
+      "Real-time sync is polling-based, not WebSockets: the client repeatedly calls `/api/checkWin` to pick up opponent moves and detect a win or draw.",
+      "Board state (players, current turn, winner, board JSON) lives entirely in a single MySQL `boards` row per game; a third player joining opens a new board rather than spectating or queueing.",
+    ],
+    facts: [
+      { k: "Backend", v: "Node.js http module, no framework" },
+      { k: "Sync strategy", v: "Polling (/api/checkWin), not WebSockets" },
+      { k: "Storage", v: "MySQL — one row per board (JSON board state)" },
+    ],
   },
 ];

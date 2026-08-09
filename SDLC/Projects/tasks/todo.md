@@ -100,20 +100,24 @@ README actually states.
 
 ---
 
-## Task 5: Content — Algorithms Visualizer, Connect Four (07–08)
+## Task 5: Content — AsyncServerSide, Algorithms Visualizer, Connect Four (06–08) ✅
 
-**Description:** Same as Task 2, for `Algorithms_Visualization` and `Connect-Four`. Neither is
-likely to have strong quantifiable stats — `facts` may reasonably land at 2 entries instead of 4;
-don't stretch for numbers that aren't there.
+**Description:** Same as Task 2, for `Algorithms_Visualization` and `Connect-Four`, plus a redo of
+`AsyncServerSide` (06) — its README didn't exist at Task 4 time (content there was sourced from
+`package.json`/route files instead, flagged in a code comment); a real README has since been added
+to the repo, so this task supersedes that entry with README-sourced content. Neither
+Algorithms Visualizer nor Connect Four is likely to have strong quantifiable stats — `facts` may
+reasonably land at 2–3 entries instead of 4; don't stretch for numbers that aren't there.
 
 **Acceptance criteria:**
-- [ ] Both entries have a real `summary` and README-sourced `notes`; `facts` reflects whatever the
-      README actually supports, even if sparse
-- [ ] Any fetch failure is flagged, not papered over
+- [x] All three entries have a real `summary` and README-sourced `notes`; `facts` reflects whatever
+      the README actually supports, even if sparse
+- [x] AsyncServerSide's source-derived code comment is removed now that it's README-sourced
+- [x] Any fetch failure is flagged, not papered over — n/a, all three fetched cleanly (`main`, 200)
 
 **Verification:**
-- [ ] `npm run lint` clean
-- [ ] Manual: user reviews these 2 entries — this closes out the Content checkpoint (all 8 done)
+- [x] `npm run lint` clean
+- [ ] Manual: user reviews these 3 entries — this closes out the Content checkpoint (all 8 done)
 
 **Dependencies:** Task 1
 

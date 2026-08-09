@@ -100,32 +100,35 @@ Task 6 (static grid) depends only on Task 1. Task 7 (panel) depends on Task 6 **
 
 ### Phase 1: Foundation
 
-- [ ] **Task 1: Project data structure** — interfaces + 8 mechanical entries, no content research
+- [x] **Task 1: Project data structure** — interfaces + 8 mechanical entries, no content research
 
 ### Checkpoint: Foundation
 
-- [ ] `data/projects.ts` type-checks (`npm run lint` clean)
-- [ ] All 8 `repo` URLs verified reachable
-- [ ] User has reviewed the mechanical fields before content or UI work begins
+- [x] `data/projects.ts` type-checks (`npm run lint` clean)
+- [x] All 8 `repo` URLs verified reachable
+- [x] User has reviewed the mechanical fields before content or UI work begins
 
 ### Phase 2: Content (2 projects per task)
 
-- [ ] **Task 2:** Content — Stock Intelligence, AWS Order Management (01–02)
-- [ ] **Task 3:** Content — RespiNet, DermaSense (03–04)
-- [ ] **Task 4:** Content — Steam Game RAG Search, AsyncServerSide (05–06)
-- [ ] **Task 5:** Content — Algorithms Visualizer, Connect Four (07–08)
+- [x] **Task 2:** Content — Stock Intelligence, AWS Order Management (01–02)
+- [x] **Task 3:** Content — RespiNet, DermaSense (03–04)
+- [x] **Task 4:** Content — Steam Game RAG Search (05); AsyncServerSide (06) was drafted here from
+      source (no README existed yet) and later redone in Task 5 once a real README was added
+- [x] **Task 5:** Content — AsyncServerSide redo (06), Algorithms Visualizer, Connect Four (07–08)
 
 ### Checkpoint: Content
 
-- [ ] All 8 entries have real, README-sourced `notes`/`facts`; each batch was reviewed before the
+- [x] All 8 entries have real, README-sourced `notes`/`facts`; each batch was reviewed before the
       next started
-- [ ] Any project whose README couldn't be fetched was flagged, not silently placeholder-filled
+- [x] Any project whose README couldn't be fetched was flagged, not silently placeholder-filled
+      (AsyncServerSide in Task 4 — sourced from `package.json`/route files instead, later
+      superseded once its README existed)
 
 ### Phase 3: UI
 
-- [ ] **Task 6: Static project grid** — `Tag`, `ProjectCard`, `ProjectGrid` (non-accordion),
-      wire into `app/projects/page.tsx`, base render tests. *(Can start right after Task 1 —
-      does not need Tasks 2–5.)*
+- [x] **Task 6: Static project grid** — `Tag`, `ProjectCard`, `ProjectGrid` (non-accordion),
+      wire into `app/projects/page.tsx`, base render tests. *(Built right after Task 1, in
+      parallel with the Content phase, as anticipated below.)*
 - [ ] **Task 7: Case-study panel** — `ProjectPanel`, accordion state in `ProjectGrid`, `sheet-in`
       keyframe + reduced-motion guard, expanded interaction/keyboard tests
 

@@ -16,8 +16,8 @@ export interface Project {
   facts: ProjectFact[];
 }
 
-// `summary` placeholders equal `blurb` for now; `notes`/`facts` are filled in per-project by
-// SDLC/Projects/tasks/todo.md Tasks 2-5, sourced from each repo's README.
+// Project details for the /projects grid + case-study panel.
+// `notes`/`facts` are sourced from each repo's README; `summary` expands on `blurb` for the panel.
 export const projects: Project[] = [
   {
     id: "stock-intelligence",

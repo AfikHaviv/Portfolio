@@ -129,16 +129,21 @@ Task 6 (static grid) depends only on Task 1. Task 7 (panel) depends on Task 6 **
 - [x] **Task 6: Static project grid** — `Tag`, `ProjectCard`, `ProjectGrid` (non-accordion),
       wire into `app/projects/page.tsx`, base render tests. *(Built right after Task 1, in
       parallel with the Content phase, as anticipated below.)*
-- [ ] **Task 7: Case-study panel** — `ProjectPanel`, accordion state in `ProjectGrid`, `sheet-in`
-      keyframe + reduced-motion guard, expanded interaction/keyboard tests
+- [x] **Task 7: Case-study panel** — `ProjectPanel`, accordion state in `ProjectGrid`, `sheet-in`
+      keyframe + reduced-motion guard, expanded interaction/keyboard tests. Verification caught
+      two real bugs beyond what the automated suite could see: an unlayered-CSS-vs-Tailwind-layer
+      cascade issue hiding the selected-card accent border, and a keyboard-reachability issue
+      (panel is 6+ Tabs away from an early card without moving focus into it on open). Both fixed.
 
 ### Checkpoint: Core Feature
 
-- [ ] `npm run dev` manual pass: 3→2→1 column grid at 900px/620px, panel column collapse at 620px
-- [ ] Emulate `prefers-reduced-motion: reduce` — panel appears instantly, no `sheet-in` animation
-- [ ] Keyboard-only pass: Tab to a cell, Enter/Space opens the panel, Tab reaches "Open on GitHub"
+- [x] `npm run dev` manual pass: 3→2→1 column grid at 900px/620px, panel column collapse at 620px
+- [x] Emulate `prefers-reduced-motion: reduce` — panel appears instantly, no `sheet-in` animation
+- [x] Keyboard-only pass: Tab to a cell, Enter/Space opens the panel, Tab reaches "Open on GitHub"
       and "Close ×", panel closes and focus doesn't get lost
-- [ ] `npm run verify` passes (format, lint, tests)
+- [x] `npm run test` + `npm run lint` pass (format:check has pre-existing repo-wide CRLF/LF drift
+      unrelated to this feature — see Task 6's notes; `npm run verify` will surface it again in
+      Task 8)
 
 ### Phase 4: Verification
 

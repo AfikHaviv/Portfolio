@@ -10,12 +10,21 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <Section
-      eyebrow="Projects"
-      title="Projects"
-      description="A grid of my work, with stack tags and links to the source."
-    >
-      <ProjectGrid projects={projects} />
-    </Section>
+    <>
+      <Section
+        eyebrow="Projects"
+        title="Projects"
+        description="A grid of my work, with stack tags and links to the source."
+      />
+      {/* Independently-widthed sibling, not a Section child: the heading stays at
+          the site-standard max-w-3xl while the grid/panel area below it uses a
+          wider container. Section's className is plain string-concatenated via
+          cn(), so overriding its max-width from here isn't safe — a second,
+          conflicting max-w-* utility would just leave the winner up to
+          Tailwind's internal generation order, not source order. */}
+      <div className="mx-auto w-full max-w-6xl px-6 pb-16 sm:pb-20">
+        <ProjectGrid projects={projects} />
+      </div>
+    </>
   );
 }

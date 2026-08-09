@@ -1,14 +1,21 @@
 import type { KeyboardEvent } from "react";
+import { cn } from "@/lib/cn";
 import { Tag } from "@/components/ui/Tag";
 import type { Project } from "@/data/projects";
 
 interface ProjectCardProps {
   project: Project;
   num: string;
+  selected: boolean;
   onSelect: (id: string) => void;
 }
 
-export function ProjectCard({ project, num, onSelect }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  num,
+  selected,
+  onSelect,
+}: ProjectCardProps) {
   function handleKeyDown(e: KeyboardEvent<HTMLDivElement>) {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -20,9 +27,13 @@ export function ProjectCard({ project, num, onSelect }: ProjectCardProps) {
     <div
       role="button"
       tabIndex={0}
+      aria-expanded={selected}
       onClick={() => onSelect(project.id)}
       onKeyDown={handleKeyDown}
-      className="blueprint focus-visible:outline-accent cursor-pointer p-5 outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
+      className={cn(
+        "blueprint focus-visible:outline-accent cursor-pointer p-5 outline-none focus-visible:outline-2 focus-visible:outline-offset-2",
+        selected && "is-selected",
+      )}
     >
       <i className="corner tl" />
       <i className="corner tr" />

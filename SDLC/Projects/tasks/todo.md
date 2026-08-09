@@ -162,7 +162,7 @@ layout. Wire it into `app/projects/page.tsx`, replacing the current placeholder.
 
 ---
 
-## Task 7: Case-study panel
+## Task 7: Case-study panel ✅
 
 **Description:** Add the click-to-expand case-study panel on top of the static grid: a
 `ProjectPanel` component (two-column `.blueprint` split — summary/notes/repo-button left,
@@ -171,27 +171,39 @@ stack tags + facts `<dl>` right), single-select accordion state lifted into `Pro
 a `prefers-reduced-motion` guard in `app/globals.css`.
 
 **Acceptance criteria:**
-- [ ] Clicking (or Enter/Space on) a focused card opens its panel below the grid
-- [ ] Selecting a different card swaps the panel content; selecting the same card again, or its
+- [x] Clicking (or Enter/Space on) a focused card opens its panel below the grid
+- [x] Selecting a different card swaps the panel content; selecting the same card again, or its
       "Close ×", collapses the panel
-- [ ] Panel entrance uses the `sheet-in` keyframe (opacity + translateY, ~0.28s) per DESIGN.md §3.4
-- [ ] `prefers-reduced-motion: reduce` renders the panel instantly, no animation
-- [ ] Selected card exposes `aria-expanded="true"`; panel region is reachable by keyboard
-      (Tab order includes "Open on GitHub" and "Close ×")
-- [ ] Panel collapses to 1 column at `max-width: 620px`
+- [x] Panel entrance uses the `sheet-in` keyframe (opacity + translateY, ~0.28s) per DESIGN.md §3.4
+- [x] `prefers-reduced-motion: reduce` renders the panel instantly, no animation
+- [x] Selected card exposes `aria-expanded="true"`; panel region is reachable by keyboard
+      (Tab order includes "Open on GitHub" and "Close ×") — required moving focus into the panel
+      on open, since it renders after the whole grid (see notes below)
+- [x] Panel collapses to 1 column at `max-width: 620px`
 
 **Verification:**
-- [ ] `npm run test` — interaction tests cover open → swap → close → reopen
-- [ ] `npm run lint` clean
-- [ ] Manual: keyboard-only run-through; emulate `prefers-reduced-motion: reduce` in devtools
+- [x] `npm run test` — interaction tests cover open → swap → close → reopen (22/22 pass)
+- [x] `npm run lint` clean
+- [x] Manual: real headless-Chromium script (not just class/DOM inspection) — keyboard-only
+      run-through, `prefers-reduced-motion: reduce` emulation, and 400px mobile width all verified
 
 **Dependencies:** Task 6, Tasks 2–5
 
 **Files likely touched:**
 - `components/projects/ProjectPanel.tsx` (new)
 - `components/projects/ProjectGrid.tsx` (edit — add selection state)
-- `app/globals.css` (edit — `sheet-in` keyframe + reduced-motion guard)
+- `components/projects/ProjectCard.tsx` (edit — `selected`/`aria-expanded` prop)
+- `app/globals.css` (edit — `sheet-in` keyframe + reduced-motion guard + `.is-selected` border)
 - `app/projects/page.test.tsx` (edit — add interaction/keyboard tests)
+
+**Bugs caught by manual verification (not the automated suite):**
+1. Selected-card border stayed divider-gray instead of accent — Tailwind's `border-accent`
+   utility lost to `.blueprint`'s unlayered CSS rule in `globals.css` (unlayered styles always
+   beat `@layer utilities`, regardless of source order). Fixed with a dedicated `.is-selected`
+   rule in `globals.css` instead of a utility class.
+2. Keyboard users landed 6+ Tabs away from "Open on GitHub"/"Close ×" when an early card's panel
+   was open, since the panel renders after the entire grid in DOM order. Fixed by moving focus
+   into the panel (`tabIndex={-1}` + `.focus()` in a `useEffect`) whenever it opens or swaps.
 
 **Estimated scope:** Medium (4 files)
 

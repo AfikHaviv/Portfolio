@@ -12,19 +12,36 @@ interface ProjectGridProps {
 
 export function ProjectGrid({ projects }: ProjectGridProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const selectedProject = projects.find((p) => p.id === selectedId) ?? null;
+  const selectedIndex = projects.findIndex((p) => p.id === selectedId);
+  const selectedProject = selectedIndex === -1 ? null : projects[selectedIndex];
+
+  function scrollToCard(id: string) {
+    document
+      .getElementById(`project-${id}`)
+      ?.scrollIntoView({ block: "center" });
+  }
 
   function handleSelect(id: string) {
-    setSelectedId((current) => (current === id ? null : id));
+    setSelectedId((current) => {
+      if (current === id) {
+        scrollToCard(id);
+        return null;
+      }
+      return id;
+    });
+  }
+
+  function handleClose() {
+    if (selectedId) scrollToCard(selectedId);
+    setSelectedId(null);
   }
 
   return (
-    <div className="flex flex-row items-start gap-8 max-[1080px]:flex-col">
+    <div className="flex flex-col gap-8">
       <div
         className={cn(
-          "grid w-full flex-1 gap-6",
-          selectedProject ? "grid-cols-2" : "grid-cols-4",
-          "max-[1080px]:grid-cols-3 max-[780px]:grid-cols-2 max-[520px]:grid-cols-1",
+          "grid w-full gap-6",
+          "grid-cols-3 max-[780px]:grid-cols-2 max-[520px]:grid-cols-1",
         )}
       >
         {projects.map((project, index) => (
@@ -41,7 +58,9 @@ export function ProjectGrid({ projects }: ProjectGridProps) {
         <ProjectPanel
           key={selectedProject.id}
           project={selectedProject}
-          onClose={() => setSelectedId(null)}
+          num={String(selectedIndex + 1).padStart(2, "0")}
+          total={String(projects.length).padStart(2, "0")}
+          onClose={handleClose}
         />
       )}
     </div>

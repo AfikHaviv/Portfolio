@@ -25,13 +25,14 @@ export function ProjectCard({
 
   return (
     <div
+      id={`project-${project.id}`}
       role="button"
       tabIndex={0}
       aria-expanded={selected}
       onClick={() => onSelect(project.id)}
       onKeyDown={handleKeyDown}
       className={cn(
-        "blueprint focus-visible:outline-accent cursor-pointer p-5 outline-none focus-visible:outline-2 focus-visible:outline-offset-2",
+        "blueprint focus-visible:outline-accent cursor-pointer p-7 outline-none focus-visible:outline-2 focus-visible:outline-offset-2",
         selected && "is-selected",
       )}
     >
@@ -39,18 +40,21 @@ export function ProjectCard({
       <i className="corner tr" />
       <i className="corner bl" />
       <i className="corner br" />
-      <p className="text-accent-strong font-heading text-sm font-semibold tracking-wide">
+      <p className="text-accent-strong font-heading text-base font-semibold tracking-wide">
         {num}
       </p>
-      <h3 className="font-heading text-foreground mt-2 text-lg font-semibold tracking-tight uppercase">
+      <h3 className="font-heading text-foreground mt-3 text-2xl font-semibold tracking-tight uppercase">
         {project.name}
       </h3>
-      <p className="text-foreground/80 mt-2 text-sm">{project.blurb}</p>
-      <div className="mt-4 flex flex-wrap gap-2">
+      <p className="text-foreground/80 mt-3 text-base">{project.blurb}</p>
+      <div className="mt-5 flex flex-wrap gap-2">
         {project.tags.map((tag) => (
           <Tag key={tag}>{tag}</Tag>
         ))}
       </div>
+      <p className="text-accent-strong font-heading mt-5 text-sm font-semibold tracking-wide uppercase">
+        {selected ? "Sheet open →" : "Open case study →"}
+      </p>
     </div>
   );
 }

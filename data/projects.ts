@@ -16,17 +16,24 @@ export interface Project {
   facts: ProjectFact[];
 }
 
-// `summary` placeholders equal `blurb` for now; `notes`/`facts` are filled in per-project by
-// SDLC/Projects/tasks/todo.md Tasks 2-5, sourced from each repo's README.
 export const projects: Project[] = [
   {
     id: "stock-intelligence",
     year: 2026,
     name: "Stock Intelligence",
     blurb:
-      "Full-stack stock analysis platform: Fastify API + Next.js frontend + Python indicators microservice",
+      "Full-stack stock analysis platform: a Fastify REST API, a Next.js frontend with interactive charts, and a Python indicators microservice.",
     tags: ["Fastify", "Next.js", "Python"],
-    stack: ["Fastify", "Next.js", "Python"],
+    stack: [
+      "TypeScript",
+      "Fastify",
+      "Next.js",
+      "PostgreSQL",
+      "Python",
+      "FastAPI",
+      "OpenAI API",
+      "SSE",
+    ],
     repo: "https://github.com/AfikHaviv/Stock_Intelligence",
     summary:
       "Full-stack stock analysis platform: a Fastify API backed by PostgreSQL caches price history from Twelve Data, while a Next.js frontend renders interactive charts, analyst consensus, and OpenAI-scored news sentiment. A separate Python FastAPI microservice computes technical indicators over the same database, and an SSE-streamed AI chatbot answers questions grounded on live price and news data.",
@@ -47,9 +54,19 @@ export const projects: Project[] = [
     year: 2026,
     name: "AWS Order Management",
     blurb:
-      "Serverless order management: 10 Python Lambdas, API Gateway, DynamoDB, event-driven deletion pipeline",
+      "Serverless order management: ten Python Lambdas behind API Gateway, DynamoDB storage, and an event-driven deletion pipeline.",
     tags: ["AWS", "Serverless", "Python"],
-    stack: ["AWS Lambda", "API Gateway", "DynamoDB", "Python"],
+    stack: [
+      "AWS Lambda",
+      "API Gateway",
+      "DynamoDB",
+      "Python",
+      "SNS",
+      "SQS",
+      "S3",
+      "React",
+      "AWS Amplify",
+    ],
     repo: "https://github.com/AfikHaviv/AWS_Order_Managment",
     summary:
       "Serverless order management system on AWS: 10 Python Lambda functions behind API Gateway handle order CRUD, email notification subscriptions, and reporting. Deleting an order triggers an SNS fan-out that emails subscribers and, via a decoupled SQS queue, backs the order up to S3 with automatic retries and a dead-letter queue. A single-file React SPA (no build step) provides the frontend, hosted on AWS Amplify.",
@@ -69,9 +86,10 @@ export const projects: Project[] = [
     id: "respinet",
     year: 2026,
     name: "RespiNet",
-    blurb: "Dilated CNN classifying lung-sound breath cycles, 95% val. accuracy",
+    blurb:
+      "Dilated CNN that classifies lung-sound breath cycles as healthy or pathological at 95% validation accuracy.",
     tags: ["Python", "Deep Learning"],
-    stack: ["Python", "Dilated CNN"],
+    stack: ["Python", "Dilated CNN", "Mel-Spectrograms"],
     repo: "https://github.com/AfikHaviv/RespiNet",
     summary:
       "Dilated CNN pipeline classifying respiratory breath cycles as healthy or pathological from lung-sound recordings. An ambiguity-filtering step and a weighted sampler correct for the ICBHI dataset's severe class imbalance (90% sick vs. 10% healthy), and the dilated convolutions widen the receptive field enough to catch multi-second wheezes without extra compute.",
@@ -92,9 +110,15 @@ export const projects: Project[] = [
     year: 2026,
     name: "DermaSense",
     blurb:
-      "Skin-lesion classifier + synthetic pipeline mitigating racial bias in dermatology datasets",
+      "Skin-lesion classifier plus a synthetic pipeline that mitigates racial bias in dermatology datasets.",
     tags: ["Python", "Machine Learning"],
-    stack: ["Python", "Synthetic Data Pipeline"],
+    stack: [
+      "Python",
+      "ResNet50",
+      "U²-Net",
+      "Stable Diffusion XL",
+      "Poisson Blending",
+    ],
     repo: "https://github.com/AfikHaviv/DermaSense",
     summary:
       "Skin-lesion classifier tackling racial bias in dermatology AI: ISIC's training data skews heavily toward light skin tones, so a synthetic-data pipeline (U²-Net segmentation, Stable Diffusion XL texture generation, Poisson blending) generates medically accurate dark-skin (Fitzpatrick V/VI) lesion images to fill the gap. A ResNet50 trained on the mixed dataset is evaluated head-to-head against an ISIC-only baseline on a held-out dark-skin test set.",
@@ -114,9 +138,10 @@ export const projects: Project[] = [
     id: "steam-game-rag-search",
     year: 2025,
     name: "Steam Game RAG Search",
-    blurb: "Retrieval pipeline over Steam games via OpenAI embeddings + ChromaDB",
+    blurb:
+      "Retrieval pipeline that finds games from natural-language descriptions using OpenAI embeddings and ChromaDB.",
     tags: ["RAG", "OpenAI", "ChromaDB"],
-    stack: ["Python", "OpenAI Embeddings", "ChromaDB"],
+    stack: ["Python", "FastAPI", "OpenAI Embeddings", "ChromaDB", "HTML/CSS/JS"],
     repo: "https://github.com/AfikHaviv/Steam_Game_RAG_Search",
     summary:
       "Retrieval-only RAG pipeline for semantic game search: 150 games from Kaggle's Steam Games dataset are embedded with OpenAI's text-embedding-3-small (one chunk per game — name, genres, tags, and description concatenated) and indexed in a local ChromaDB store using cosine similarity. A FastAPI backend serves natural-language queries against the index; a vanilla HTML/CSS/JS frontend returns the top 5 matches with similarity scores.",
@@ -137,9 +162,18 @@ export const projects: Project[] = [
     year: 2025,
     name: "AsyncServerSide",
     blurb:
-      "Four independent Express microservices (users/costs/logs/admin), Mongo, pino logging, Jest",
+      "Four independent Express services — users, costs, logs, admin — each with its own Mongo layer, structured logging and Jest suite.",
     tags: ["Express", "MongoDB", "Microservices"],
-    stack: ["Express", "MongoDB", "pino", "Jest"],
+    stack: [
+      "Express",
+      "MongoDB",
+      "Mongoose",
+      "pino",
+      "Jest",
+      "Supertest",
+      "Axios",
+      "Render",
+    ],
     repo: "https://github.com/AfikHaviv/AsyncServerSide",
     summary:
       "Distributed cost-tracking system: four independent Express 5 microservices (users, costs, admin, logs) share a single MongoDB Atlas cluster, each deployed separately on Render. The costs service validates a user's existence via a synchronous HTTP call to the users service before recording an expense, and every service writes structured request logs to a shared MongoDB collection that the logs service exposes through its own API.",
@@ -159,9 +193,10 @@ export const projects: Project[] = [
     id: "algorithms-visualizer",
     year: 2025,
     name: "Algorithms Visualizer",
-    blurb: "tkinter maze tool animating 5 pathfinding algorithms",
+    blurb:
+      "Interactive maze tool that animates five pathfinding algorithms and reports cells visited, path length and time.",
     tags: ["Python", "tkinter"],
-    stack: ["Python", "tkinter"],
+    stack: ["Python", "tkinter", "ttkbootstrap"],
     repo: "https://github.com/AfikHaviv/Algorithms_Visualization",
     summary:
       "Interactive Python/tkinter maze visualizer for pathfinding algorithms: draw walls and set start/end points by hand or generate a random maze via recursive backtracking, then watch BFS, DFS, A*, Bidirectional BFS, or Jump Point Search solve it step by step at an adjustable speed. A stats panel tracks cells visited, path length, solve time, and best time per maze.",
@@ -180,9 +215,10 @@ export const projects: Project[] = [
     id: "connect-four",
     year: 2025,
     name: "Connect Four",
-    blurb: "Multiplayer online Connect Four, framework-free Node server, MySQL board state",
+    blurb:
+      "Multiplayer online Connect Four on a framework-free Node server with board state held in MySQL.",
     tags: ["Node.js", "MySQL"],
-    stack: ["Node.js", "MySQL"],
+    stack: ["Node.js", "MySQL", "HTML Canvas"],
     repo: "https://github.com/AfikHaviv/Connect-Four",
     summary:
       "Two-player online Connect Four with a framework-free Node.js backend (built on the built-in http module) and a MySQL-backed game board. The client polls a `/api/checkWin` endpoint to sync board state and detect the winner, drawing the board on an HTML canvas; a third player joining opens a fresh board rather than queueing.",

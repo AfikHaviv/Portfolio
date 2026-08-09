@@ -8,3 +8,9 @@ import { afterEach } from "vitest";
 afterEach(() => {
   cleanup();
 });
+
+// jsdom doesn't implement scrollIntoView at all (it has no layout engine),
+// so any component that calls it throws in tests unless something stubs it.
+if (!Element.prototype.scrollIntoView) {
+  Element.prototype.scrollIntoView = () => {};
+}

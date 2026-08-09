@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import ProjectsPage from "./page";
 import { projects } from "@/data/projects";
 
@@ -45,16 +45,43 @@ describe("ProjectsPage", () => {
     }
   });
 
-  it("shows 4 columns unselected and shifts to 2 when a project is selected", () => {
+  it("keeps the grid's column count stable when a project is selected", () => {
     render(<ProjectsPage />);
     const first = projects[0];
     const grid = getCard(first.name).parentElement;
-    expect(grid?.className).toContain("grid-cols-4");
+    expect(grid?.className).toContain("grid-cols-3");
 
     fireEvent.click(getCard(first.name));
 
-    expect(grid?.className).toContain("grid-cols-2");
-    expect(grid?.className).not.toContain("grid-cols-4");
+    expect(grid?.className).toContain("grid-cols-3");
+  });
+
+  it("renders the panel as a sibling after the grid, not beside it", () => {
+    render(<ProjectsPage />);
+    const first = projects[0];
+    const grid = getCard(first.name).parentElement as HTMLElement;
+
+    fireEvent.click(getCard(first.name));
+
+    const panel = screen.getByRole("region", { name: `${first.name} details` });
+    expect(
+      grid.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it("shows an open-case-study label that changes once the card is selected", () => {
+    render(<ProjectsPage />);
+    const first = projects[0];
+    const card = getCard(first.name);
+
+    expect(within(card).getByText(/open case study/i)).toBeInTheDocument();
+
+    fireEvent.click(card);
+
+    expect(within(card).getByText(/sheet open/i)).toBeInTheDocument();
+    expect(
+      within(card).queryByText(/open case study/i),
+    ).not.toBeInTheDocument();
   });
 
   describe("case-study panel", () => {
@@ -123,6 +150,113 @@ describe("ProjectsPage", () => {
       expect(
         screen.queryByRole("region", { name: `${first.name} details` }),
       ).not.toBeInTheDocument();
+    });
+
+    it("shows a header row with the sheet number/total and a visible Close label", () => {
+      render(<ProjectsPage />);
+      fireEvent.click(getCard(first.name));
+
+      const panel = screen.getByRole("region", { name: `${first.name} details` });
+      const total = String(projects.length).padStart(2, "0");
+      expect(
+        within(panel).getByText(new RegExp(`sheet 01 of ${total}`, "i")),
+      ).toBeInTheDocument();
+
+      const closeLabel = within(panel).getByText(/close ×/i);
+      expect(closeLabel).not.toHaveClass("sr-only");
+    });
+
+    it("splits the panel into two columns, collapsing to one at 620px", () => {
+      render(<ProjectsPage />);
+      fireEvent.click(getCard(first.name));
+
+      const panel = screen.getByRole("region", { name: `${first.name} details` });
+      const columns = panel.querySelector(":scope > div.grid");
+      expect(columns?.className).toContain("grid-cols-2");
+      expect(columns?.className).toContain("max-[620px]:grid-cols-1");
+    });
+
+    it("renders notes as numbered rows, not a decimal list", () => {
+      render(<ProjectsPage />);
+      fireEvent.click(getCard(first.name));
+
+      const panel = screen.getByRole("region", { name: `${first.name} details` });
+      expect(panel.querySelector("ol")).toBeNull();
+      for (const note of first.notes) {
+        expect(within(panel).getByText(note)).toBeInTheDocument();
+      }
+    });
+
+    it("uses the primary (accent-filled) button style for Open on GitHub", () => {
+      render(<ProjectsPage />);
+      fireEvent.click(getCard(first.name));
+
+      const panel = screen.getByRole("region", { name: `${first.name} details` });
+      const link = within(panel).getByRole("link", { name: /open on github/i });
+      expect(link).toHaveClass("bg-accent");
+    });
+
+    it("uses the accent Tag variant for stack chips", () => {
+      render(<ProjectsPage />);
+      fireEvent.click(getCard(first.name));
+
+      const panel = screen.getByRole("region", { name: `${first.name} details` });
+      const stackTag = within(panel).getByText(first.stack[0]);
+      expect(stackTag).toHaveClass("bg-accent/10");
+    });
+  });
+
+  describe("open/close scroll behavior", () => {
+    const [first] = projects;
+    let scrolledElements: Element[];
+    // Captured once the describe body runs, after vitest.setup.ts's global
+    // no-op stub is already in place — restoring to *this* (not deleting)
+    // keeps other tests in this file able to open panels without throwing.
+    const originalScrollIntoView = Element.prototype.scrollIntoView;
+
+    afterEach(() => {
+      Element.prototype.scrollIntoView = originalScrollIntoView;
+    });
+
+    function spyOnScrollIntoView() {
+      scrolledElements = [];
+      Element.prototype.scrollIntoView = function (this: Element) {
+        scrolledElements.push(this);
+      };
+    }
+
+    it("scrolls the panel into view when it opens", () => {
+      spyOnScrollIntoView();
+      render(<ProjectsPage />);
+
+      fireEvent.click(getCard(first.name));
+
+      const panel = screen.getByRole("region", { name: `${first.name} details` });
+      expect(scrolledElements).toContain(panel);
+    });
+
+    it("scrolls back to the card when the panel is closed via its Close button", () => {
+      spyOnScrollIntoView();
+      render(<ProjectsPage />);
+      const card = getCard(first.name);
+      fireEvent.click(card);
+      scrolledElements = [];
+
+      fireEvent.click(screen.getByRole("button", { name: /close/i }));
+
+      expect(scrolledElements).toContain(card);
+    });
+
+    it("scrolls back to the card when it's clicked again to collapse the panel", () => {
+      spyOnScrollIntoView();
+      render(<ProjectsPage />);
+      const card = getCard(first.name);
+      fireEvent.click(card);
+      scrolledElements = [];
+
+      fireEvent.click(card);
+
+      expect(scrolledElements).toContain(card);
     });
   });
 });

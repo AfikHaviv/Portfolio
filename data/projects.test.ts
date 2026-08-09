@@ -48,4 +48,10 @@ describe("projects data", () => {
       expect(project).not.toHaveProperty("num");
     }
   });
+
+  it("has a fuller stack list than the short tags subset, for every project", () => {
+    for (const project of projects) {
+      expect(project.stack.length).toBeGreaterThan(project.tags.length);
+    }
+  });
 });

@@ -30,6 +30,10 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--color-background);
   color: var(--color-foreground);
@@ -84,6 +88,7 @@ body {
 }
 .blueprint.is-selected {
   border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
 }
 
 @keyframes sheet-in {
@@ -102,5 +107,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .sheet-in {
     animation: none;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }

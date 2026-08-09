@@ -8,3 +8,27 @@ import { afterEach } from "vitest";
 afterEach(() => {
   cleanup();
 });
+
+// jsdom doesn't implement scrollIntoView at all (it has no layout engine),
+// so any component that calls it throws in tests unless something stubs it.
+if (!Element.prototype.scrollIntoView) {
+  Element.prototype.scrollIntoView = () => {};
+}
+
+// jsdom doesn't implement matchMedia either (no real viewport to evaluate
+// against). Default to "no query matches" — components that branch on a
+// breakpoint should fall back to their non-wide/non-reduced-motion behavior
+// unless a test explicitly overrides window.matchMedia for that case.
+if (!window.matchMedia) {
+  window.matchMedia = ((query: string) =>
+    ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    }) as MediaQueryList) as typeof window.matchMedia;
+}

@@ -16,6 +16,8 @@ export interface Project {
   facts: ProjectFact[];
 }
 
+// Project details for the /projects grid + case-study panel.
+// `notes`/`facts` are sourced from each repo's README;
 export const projects: Project[] = [
   {
     id: "stock-intelligence",

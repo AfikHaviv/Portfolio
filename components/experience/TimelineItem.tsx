@@ -32,9 +32,9 @@ export function TimelineItem({ entry }: TimelineItemProps) {
           {entry.organization}
         </p>
         <ul className="mt-4 list-none space-y-2">
-          {entry.highlights.map((highlight) => (
+          {entry.highlights.map((highlight, index) => (
             <li
-              key={highlight}
+              key={`${entry.id}-${index}`}
               className="text-foreground/80 flex gap-2 text-base"
             >
               <span className="text-accent-strong" aria-hidden="true">

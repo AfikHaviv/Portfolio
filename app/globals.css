@@ -91,6 +91,26 @@ body {
   background: color-mix(in srgb, var(--color-accent) 8%, transparent);
 }
 
+/* Hover-reactive blueprint cards (e.g. skill category cards) — a small lift
+   + accent border on hover. Plain CSS, not a Tailwind hover: utility: any
+   Tailwind border-color utility loses to .blueprint's unlayered `border`
+   rule regardless of specificity (unlayered styles always beat @layer
+   utilities), the same issue already solved for .is-selected above. */
+.blueprint.interactive {
+  transition:
+    transform 0.15s ease-out,
+    border-color 0.15s ease-out;
+}
+.blueprint.interactive:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .blueprint.interactive:hover {
+    transform: none;
+  }
+}
+
 @keyframes sheet-in {
   from {
     opacity: 0;

@@ -13,8 +13,9 @@ export default function ProjectsPage() {
     <>
       <Section
         eyebrow="Projects"
-        title="Projects"
+        title="My Projects"
         description="A grid of my work, with stack tags and links to the source."
+        className="md:-translate-x-12"
       />
       {/* Independently-widthed sibling, not a Section child: the heading stays at
           the site-standard max-w-3xl while the grid/panel area below it uses a

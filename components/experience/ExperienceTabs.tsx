@@ -46,7 +46,8 @@ export function ExperienceTabs({
               role="tab"
               id={`tab-${tab.id}`}
               aria-selected={selected}
-              aria-controls={`tabpanel-${tab.id}`}
+              aria-controls={selected ? `tabpanel-${tab.id}` : undefined}
+              tabIndex={selected ? 0 : -1}
               onClick={() => setActiveTab(tab.id)}
               className={cn(
                 "focus-visible:outline-accent px-3 py-1.5 text-base font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2",

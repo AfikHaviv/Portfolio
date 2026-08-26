@@ -7,10 +7,6 @@ interface ProjectCardProps {
   project: Project;
   num: string;
   selected: boolean;
-  // Rendered when this card sits next to its open panel in the wide-layout
-  // split (see ProjectGrid) — smaller, blurb/tags dropped since the panel
-  // right next to it already covers that content.
-  compact?: boolean;
   onSelect: (id: string) => void;
 }
 
@@ -18,7 +14,6 @@ export function ProjectCard({
   project,
   num,
   selected,
-  compact = false,
   onSelect,
 }: ProjectCardProps) {
   function handleKeyDown(e: KeyboardEvent<HTMLDivElement>) {
@@ -37,8 +32,7 @@ export function ProjectCard({
       onClick={() => onSelect(project.id)}
       onKeyDown={handleKeyDown}
       className={cn(
-        "blueprint focus-visible:outline-accent cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-2",
-        compact ? "sheet-in p-4" : "p-7",
+        "blueprint interactive focus-visible:outline-accent cursor-pointer p-7 outline-none active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2",
         selected && "is-selected",
       )}
     >
@@ -46,38 +40,19 @@ export function ProjectCard({
       <i className="corner tr" />
       <i className="corner bl" />
       <i className="corner br" />
-      <p
-        className={cn(
-          "text-accent-strong font-heading font-semibold tracking-wide",
-          compact ? "text-sm" : "text-base",
-        )}
-      >
+      <p className="text-accent-strong font-heading text-base font-semibold tracking-wide">
         {num}
       </p>
-      <h3
-        className={cn(
-          "font-heading text-foreground mt-3 font-semibold tracking-tight uppercase",
-          compact ? "text-lg" : "text-2xl",
-        )}
-      >
+      <h3 className="font-heading text-foreground mt-3 text-2xl font-semibold tracking-tight uppercase">
         {project.name}
       </h3>
-      {!compact && (
-        <>
-          <p className="text-foreground/80 mt-3 text-base">{project.blurb}</p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <Tag key={tag}>{tag}</Tag>
-            ))}
-          </div>
-        </>
-      )}
-      <p
-        className={cn(
-          "text-accent-strong font-heading font-semibold tracking-wide uppercase",
-          compact ? "mt-3 text-xs" : "mt-5 text-sm",
-        )}
-      >
+      <p className="text-foreground/80 mt-3 text-base">{project.blurb}</p>
+      <div className="mt-5 flex flex-wrap gap-2">
+        {project.tags.map((tag) => (
+          <Tag key={tag}>{tag}</Tag>
+        ))}
+      </div>
+      <p className="text-accent-strong font-heading mt-5 text-sm font-semibold tracking-wide uppercase">
         {selected ? "Sheet open →" : "Open case study →"}
       </p>
     </div>

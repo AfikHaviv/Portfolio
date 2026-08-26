@@ -7,6 +7,9 @@
   --color-accent-strong: #416180;
   --color-accent-hover: #597ea3;
   --divider: color-mix(in srgb, #1d1f20 16%, transparent);
+  /* Critically-damped settle (no overshoot) — the one timing curve used
+     everywhere motion happens, so every transition decelerates the same way. */
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -18,6 +21,7 @@
   --color-divider: var(--divider);
   --font-sans: var(--font-body);
   --font-heading: var(--font-heading);
+  --ease-spring: var(--ease-spring);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -98,15 +102,22 @@ body {
    utilities), the same issue already solved for .is-selected above. */
 .blueprint.interactive {
   transition:
-    transform 0.15s ease-out,
-    border-color 0.15s ease-out;
+    transform 0.2s var(--ease-spring),
+    border-color 0.2s var(--ease-spring);
 }
 .blueprint.interactive:hover {
   border-color: var(--color-accent);
   transform: translateY(-4px);
 }
+/* Press feedback fires immediately (not eased in over 0.2s) so the tap
+   reads as instant, then the release settles back out with the same curve. */
+.blueprint.interactive:active {
+  transform: translateY(-1px) scale(0.99);
+  transition-duration: 0.1s;
+}
 @media (prefers-reduced-motion: reduce) {
-  .blueprint.interactive:hover {
+  .blueprint.interactive:hover,
+  .blueprint.interactive:active {
     transform: none;
   }
 }
@@ -122,7 +133,7 @@ body {
   }
 }
 .sheet-in {
-  animation: sheet-in 0.28s ease-out;
+  animation: sheet-in 0.32s var(--ease-spring);
 }
 @media (prefers-reduced-motion: reduce) {
   .sheet-in {
@@ -130,5 +141,68 @@ body {
   }
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Case-study modal: a full-viewport blurred/dimmed scrim behind a centered
+   floating .blueprint card. Named to match the .dialog-backdrop/.dialog
+   pair DESIGN.md already documents from the original Industry stylesheet,
+   even though this repo never built them until now. */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 1.5rem 1rem;
+  background: color-mix(in srgb, var(--color-foreground) 45%, transparent);
+  backdrop-filter: blur(3px);
+  animation: dialog-backdrop-in 0.2s var(--ease-spring);
+}
+/* Vertically centers when shorter than the viewport; when taller, the auto
+   margins collapse to 0 (nothing left to distribute) and the backdrop's own
+   overflow-y scrolls instead — so the dialog card never needs a scrollbar
+   of its own. Requires the backdrop to stay `display: flex` with no
+   `align-items: center` (that would re-introduce the classic flex-center
+   bug where scrolling can't reach a taller item's top edge); centering
+   moves entirely onto this auto margin instead. */
+.dialog {
+  margin-block: auto;
+  animation: dialog-in 0.28s var(--ease-spring);
+}
+@keyframes dialog-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Opacity + scale only — no translateY. A second, independent axis of
+   motion on top of the scale read as unwanted extra movement rather than
+   adding to the "materializing" feel. */
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog-backdrop,
+  .dialog {
+    animation: none;
+  }
+}
+/* Frostier, not blurred: raise the scrim to a solid theme background and
+   drop the blur entirely, per prefers-reduced-transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  .dialog-backdrop {
+    background: var(--color-background);
+    backdrop-filter: none;
   }
 }

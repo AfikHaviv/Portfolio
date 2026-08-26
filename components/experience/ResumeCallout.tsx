@@ -7,7 +7,7 @@ export function ResumeCallout() {
   return (
     <Link
       href={siteConfig.resumeUrl}
-      className="text-accent-strong hover:text-accent-hover font-heading focus-visible:outline-accent inline-block text-base font-semibold tracking-wide uppercase transition-all outline-none hover:scale-105 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+      className="text-accent-strong hover:text-accent-hover font-heading focus-visible:outline-accent inline-block text-base font-semibold tracking-wide uppercase outline-none transition-[color,transform] duration-200 ease-spring hover:scale-105 hover:underline active:scale-100 motion-reduce:hover:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2"
     >
       Resume ↓
     </Link>

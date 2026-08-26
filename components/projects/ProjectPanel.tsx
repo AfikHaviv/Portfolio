@@ -113,10 +113,15 @@ export function ProjectPanel({ project, num, total, onClose }: ProjectPanelProps
 
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
+    const active = document.activeElement;
+
+    if (e.shiftKey && (active === first || active === panelRef.current)) {
       e.preventDefault();
       last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
+    } else if (!e.shiftKey && active === last) {
+      e.preventDefault();
+      first.focus();
+    } else if (!e.shiftKey && active === panelRef.current) {
       e.preventDefault();
       first.focus();
     }

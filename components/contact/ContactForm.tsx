@@ -130,13 +130,16 @@ export function ContactForm() {
         {status === "success" && (
           <p
             role="status"
-            className="text-sm text-emerald-600 dark:text-emerald-400"
+            className="sheet-in text-sm text-emerald-600 dark:text-emerald-400"
           >
             Message sent — thanks for reaching out!
           </p>
         )}
         {status === "error" && (
-          <p role="status" className="text-sm text-red-600 dark:text-red-400">
+          <p
+            role="status"
+            className="sheet-in text-sm text-red-600 dark:text-red-400"
+          >
             {errorMessage} You can also email me directly at{" "}
             <a
               href={`mailto:${siteConfig.email}`}

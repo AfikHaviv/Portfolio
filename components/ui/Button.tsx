@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 type Variant = "primary" | "secondary";
 
 const base =
-  "inline-flex items-center justify-center gap-2 border px-5 py-2.5 font-heading text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex items-center justify-center gap-2 border px-5 py-2.5 font-heading text-sm font-medium transition-[background-color,color,border-color,transform] duration-150 ease-spring active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const variants: Record<Variant, string> = {
   primary: "border-accent bg-accent text-background hover:bg-accent-hover",

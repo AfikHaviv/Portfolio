@@ -7,7 +7,7 @@ export function Hero() {
       <p className="text-accent-strong mb-4 text-sm font-semibold tracking-wide uppercase">
         Hi, I&apos;m
       </p>
-      <h1 className="font-heading text-foreground text-4xl font-semibold tracking-tight uppercase sm:text-6xl">
+      <h1 className="font-heading text-foreground text-4xl font-semibold tracking-tight uppercase sm:text-6xl sm:tracking-[-0.02em]">
         {siteConfig.name}
       </h1>
       <p className="text-foreground/90 mt-4 text-xl font-medium">
